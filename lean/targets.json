@@ -24,6 +24,30 @@
           "value": "它用前面三种高度的计数确定当前高度的计数，从高度 4 起适用于所有六列数组。"
         }
       },
+      "review": {
+        "boundary_cases": "At height four the oldest count is a(1). A column successor exists through the fifth column, and successive-row checks apply only when the later row is present.",
+        "correspondence": {
+          "conclusion": "Every height starting at four satisfies the displayed integer equality with signed coefficients 25, −90 and 81 at the first three lags.",
+          "correspondence": "Add one to each Lean coordinate to recover the manuscript indices. For each source height h ≥ 4, set the Lean recurrence parameter to h − 4.",
+          "definitions": "An array is a function on finite row and column indices with values in Fin 3. The subtype imposes both local bond restrictions and counts distinct position assignments.",
+          "hypotheses": "The six columns are fixed, all entries have values 0, 1 or 2, and in-bounds horizontal and antidiagonal neighbours have sum different from two.",
+          "reviewer": "site-review-jRO9xehIPvzyjlHvH6_8Ayr-dGpMX6RKgnQe0uZQEs4",
+          "scope": "The target covers the first empirical FORMULA line for column six of A233155. The other entries and table slices have distinct coordinates.",
+          "source_statement": "OEIS A233153 NAME defines the counted arrays. OFFSET and the first empirical FORMULA line together specify the recurrence starting at the fourth term."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the bond predicates and subtype count locally. The proof reference is the fixed TrureTuring declaration HardinA233153Column.result.",
+        "domains": "The source height is positive and is at least four in the recurrence. Coordinates are finite, cell values are natural representatives, counts are natural and the equation lies in ℤ.",
+        "evidence": {
+          "audit_sha256": "85ab77633af10869f220d56d49d72126909c17008a010dc9276b5d4c2def9d40",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6dd04e46900a9adf7374d86ba0875a47ce8312e5dc8761990a5d7229de52677f"
+        },
+        "nonvacuity": "The all-zero array is admissible at every positive height. The smallest source recurrence index four corresponds to the Lean natural parameter zero.",
+        "preparer": "site-publication-1d50b4245bc84d67d457ba7dfd9faf93b96f6417",
+        "reviewer": "site-review-jRO9xehIPvzyjlHvH6_8Ayr-dGpMX6RKgnQe0uZQEs4",
+        "source_sha256": "be522383f50dba40b84703e827e6849aace96ccebf4dfa6d272a3076eb4653d7",
+        "target_digest": "497bd1110bb18685c2c44a90552c38d26cda9c8f4413c2772a94a0cd11725311"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "1d50b4245bc84d67d457ba7dfd9faf93b96f6417",
         "sha256": "be522383f50dba40b84703e827e6849aace96ccebf4dfa6d272a3076eb4653d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "497bd1110bb18685c2c44a90552c38d26cda9c8f4413c2772a94a0cd11725311"
     }
   }
