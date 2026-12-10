@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124637-FBE2-hardin-a233153-six-column-array-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,2\\}$ in which no horizontally adjacent or antidiagonally adjacent pair has sum $2$. Does the recurrence hold for every integer $n\\ge 4$?\n\n$$a(n)=25a(n-1)-90a(n-2)+81a(n-3).$$",
+          "title": "Hardin’s OEIS A233153 recurrence conjecture for six-column arrays",
+          "value": "It gives a three-term update for the number of admissible arrays at every height from the fourth row onward, using the counts for the preceding three heights."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，记 $a(n)$ 为满足下述条件的 $n\\times 6$ 数组的个数。每个元素属于 $\\{0,1,2\\}$，任意一对水平相邻或反对角相邻的元素之和均不等于 $2$。对每个整数 $n\\ge 4$，下列递推式是否成立？\n\n$$a(n)=25a(n-1)-90a(n-2)+81a(n-3).$$",
+          "title": "Hardin 的 OEIS A233153 六列数组递推猜想",
+          "value": "它用前面三种高度的计数确定当前高度的计数，从高度 4 起适用于所有六列数组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233153, NAME, OFFSET (1,1), and FORMULA, first line. The recurrence is headed “Empirical”. Its first applicable index is 4 because the three preceding indices must all be at least 1.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring team proved the complete recurrence in Lean. Blueprint Theorem 1.7 identifies HardinA233153Column.result as the resolution of A233153. The theorem covers all heights starting at 4 for the literal array count.",
+        "revision": "1d50b4245bc84d67d457ba7dfd9faf93b96f6417",
+        "sha256": "be522383f50dba40b84703e827e6849aace96ccebf4dfa6d272a3076eb4653d7"
+      },
+      "state": "preparing",
+      "target_digest": "497bd1110bb18685c2c44a90552c38d26cda9c8f4413c2772a94a0cd11725311"
+    }
+  }
 }
