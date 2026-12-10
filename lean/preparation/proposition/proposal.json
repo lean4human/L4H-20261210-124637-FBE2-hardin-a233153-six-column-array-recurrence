@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,2\\}$",
+      "id": "literal-count",
+      "lean_fragment": "noncomputable def hardinA233153Count (n : ℕ) : ℕ :=\n  Nat.card {f : Fin n × Fin 6 → Fin 3 //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pairs tested are $(i,j),(i,j+1)$",
+      "id": "horizontal-bonds",
+      "lean_fragment": "def hardinA233153RowLegal (r : Fin 6 → Fin 3) : Prop :=\n  ∀ (j : Fin 6) (hj : j.val + 1 < 6),\n    (r j).val + (r ⟨j.val + 1, hj⟩).val ≠ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(i,j+1),(i+1,j)$ whenever both cells are in the array.",
+      "id": "antidiagonal-bonds",
+      "lean_fragment": "def hardinA233153Compatible (r s : Fin 6 → Fin 3) : Prop :=\n  ∀ (j : Fin 6) (hj : j.val + 1 < 6),\n    (r ⟨j.val + 1, hj⟩).val + (s j).val ≠ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the recurrence hold for every integer $n\\ge 4$?",
+      "id": "start-index",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA233153Count (n + 4) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both sides of the recurrence are evaluated over the integers.",
+      "id": "integer-arithmetic",
+      "lean_fragment": "(hardinA233153Count (n + 4) : ℤ) =\n      25 * (hardinA233153Count (n + 3) : ℤ) -\n      90 * (hardinA233153Count (n + 2) : ℤ) +\n      81 * (hardinA233153Count (n + 1) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=25a(n-1)-90a(n-2)+81a(n-3).$$",
+      "id": "recurrence",
+      "lean_fragment": "∀ n : ℕ,\n    (hardinA233153Count (n + 4) : ℤ) =\n      25 * (hardinA233153Count (n + 3) : ℤ) -\n      90 * (hardinA233153Count (n + 2) : ℤ) +\n      81 * (hardinA233153Count (n + 1) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1d50b4245bc84d67d457ba7dfd9faf93b96f6417",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement formalizes the literal width-six count and the signed recurrence at every integer height starting at four.",
+      "credit": "R. H. Hardin authored OEIS A233153, dated 5 December 2013. Colin Barker contributed the generating function in 2018. The TrureTuring team supplied the formal proof.",
+      "motivation": "The local exclusion rule defines a strip count. The empirical identity would recover each count from the previous three once the initial values are fixed.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays with entries in $\\{0,1,2\\}$ in which no horizontally adjacent or antidiagonally adjacent pair has sum $2$. Does the recurrence hold for every integer $n\\ge 4$?\n\n$$a(n)=25a(n-1)-90a(n-2)+81a(n-3).$$",
+      "title": "Hardin’s OEIS A233153 recurrence conjecture for six-column arrays"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题逐个计数所有合格的六列数组，并对从第四行起的任意高度表述同一条整数递推式。",
+      "credit": "R. H. Hardin 是署期 2013 年 12 月 5 日的 OEIS A233153 条目作者。Colin Barker 于 2018 年给出生成函数。TrureTuring 团队给出正式证明。",
+      "motivation": "水平及反对角相邻的局部限制决定了六列数组的计数。有了初值，经验递推式便可用前三项确定任意后续计数。",
+      "statement": "对每个正整数 $n$，记 $a(n)$ 为满足下述条件的 $n\\times 6$ 数组的个数。每个元素属于 $\\{0,1,2\\}$，任意一对水平相邻或反对角相邻的元素之和均不等于 $2$。对每个整数 $n\\ge 4$，下列递推式是否成立？\n\n$$a(n)=25a(n-1)-90a(n-2)+81a(n-3).$$",
+      "title": "Hardin 的 OEIS A233153 六列数组递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124637-FBE2-hardin-a233153-six-column-array-recurrence",
+  "review_scope": {
+    "boundary_cases": "At height four the oldest count is a(1). A column successor exists through the fifth column, and successive-row checks apply only when the later row is present.",
+    "correspondence": {
+      "conclusion": "Every height starting at four satisfies the displayed integer equality with signed coefficients 25, −90 and 81 at the first three lags.",
+      "correspondence": "Add one to each Lean coordinate to recover the manuscript indices. For each source height h ≥ 4, set the Lean recurrence parameter to h − 4.",
+      "definitions": "An array is a function on finite row and column indices with values in Fin 3. The subtype imposes both local bond restrictions and counts distinct position assignments.",
+      "hypotheses": "The six columns are fixed, all entries have values 0, 1 or 2, and in-bounds horizontal and antidiagonal neighbours have sum different from two.",
+      "reviewer": "site-review-jRO9xehIPvzyjlHvH6_8Ayr-dGpMX6RKgnQe0uZQEs4",
+      "scope": "The target covers the first empirical FORMULA line for column six of A233155. The other entries and table slices have distinct coordinates.",
+      "source_statement": "OEIS A233153 NAME defines the counted arrays. OFFSET and the first empirical FORMULA line together specify the recurrence starting at the fourth term."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the bond predicates and subtype count locally. The proof reference is the fixed TrureTuring declaration HardinA233153Column.result.",
+    "domains": "The source height is positive and is at least four in the recurrence. Coordinates are finite, cell values are natural representatives, counts are natural and the equation lies in ℤ.",
+    "nonvacuity": "The all-zero array is admissible at every positive height. The smallest source recurrence index four corresponds to the Lean natural parameter zero.",
+    "preparer": "site-publication-1d50b4245bc84d67d457ba7dfd9faf93b96f6417",
+    "reviewer": "site-review-jRO9xehIPvzyjlHvH6_8Ayr-dGpMX6RKgnQe0uZQEs4",
+    "source_sha256": "be522383f50dba40b84703e827e6849aace96ccebf4dfa6d272a3076eb4653d7",
+    "target_digest": "497bd1110bb18685c2c44a90552c38d26cda9c8f4413c2772a94a0cd11725311"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A233153, NAME, OFFSET (1,1), and FORMULA, first line. The recurrence is headed “Empirical”. Its first applicable index is 4 because the three preceding indices must all be at least 1.",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring team proved the complete recurrence in Lean. Blueprint Theorem 1.7 identifies HardinA233153Column.result as the resolution of A233153. The theorem covers all heights starting at 4 for the literal array count.",
+    "revision": "1d50b4245bc84d67d457ba7dfd9faf93b96f6417",
+    "sha256": "be522383f50dba40b84703e827e6849aace96ccebf4dfa6d272a3076eb4653d7"
+  },
+  "source_digest": "be522383f50dba40b84703e827e6849aace96ccebf4dfa6d272a3076eb4653d7",
+  "sources": {
+    "README.md": {
+      "sha256": "be522383f50dba40b84703e827e6849aace96ccebf4dfa6d272a3076eb4653d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Adjacent entries are tested using their values as natural numbers. -/\ndef hardinA233153RowLegal (r : Fin 6 → Fin 3) : Prop :=\n  ∀ (j : Fin 6) (hj : j.val + 1 < 6),\n    (r j).val + (r ⟨j.val + 1, hj⟩).val ≠ 2\n\ndef hardinA233153Compatible (r s : Fin 6 → Fin 3) : Prop :=\n  ∀ (j : Fin 6) (hj : j.val + 1 < 6),\n    (r ⟨j.val + 1, hj⟩).val + (s j).val ≠ 2\n\nnoncomputable def hardinA233153Count (n : ℕ) : ℕ :=\n  Nat.card {f : Fin n × Fin 6 → Fin 3 //\n    (∀ i, hardinA233153RowLegal (fun j => f (i, j))) ∧\n    (∀ (i : Fin n) (hi : i.val + 1 < n),\n      hardinA233153Compatible (fun j => f (i, j)) (fun j => f (⟨i.val + 1, hi⟩, j)))}\n\n/-- The source recurrence applies at heights m = n + 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA233153Count (n + 4) : ℤ) =\n      25 * (hardinA233153Count (n + 3) : ℤ) -\n      90 * (hardinA233153Count (n + 2) : ℤ) +\n      81 * (hardinA233153Count (n + 1) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "497bd1110bb18685c2c44a90552c38d26cda9c8f4413c2772a94a0cd11725311"
+  },
+  "target_id": "proposition"
+}
