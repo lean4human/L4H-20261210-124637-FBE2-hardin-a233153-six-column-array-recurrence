@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height 1 there are six positions, and only the horizontal tests apply. The smallest height referenced by the recurrence is 1.",
+      "clause": "literal-count",
+      "conclusion": "Nat.card counts each such array once, yielding the natural number used as a(n) at the corresponding height.",
+      "definitions": "A function Fin height × Fin 6 → Fin 3 specifies one value from 0, 1, 2 for each of the six labelled positions in each row.",
+      "dependencies": "The count uses the finite index and natural cardinality definitions from Mathlib, together with the two bond predicates in Target.lean.",
+      "hypotheses": "The subtype retains precisely the arrays satisfying both bond conditions. Its elements preserve the positions of all entries.",
+      "nonvacuity": "The subtype is finite, as the domain and codomain are finite. The all-zero array provides an admissible element at every positive height.",
+      "quantifiers": "The source assigns one count to each positive height. The recurrence uses the count at heights n + 1 through n + 4 for every natural n.",
+      "scope_and_credit": "OEIS A233153 NAME specifies Hardin’s width-six count, which is column six of A233155. The variable counts rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-based column pairs are 1 with 2 through 5 with 6. The rightmost column appears as a second endpoint.",
+      "clause": "horizontal-bonds",
+      "conclusion": "The inequality excludes exactly a neighbour with value 2 minus the current value, which is equivalent to excluding a pair with sum two.",
+      "definitions": "The two inputs r j and r ⟨j.val + 1, hj⟩ are successive cells in one row. Their val projections expose the natural entry values.",
+      "dependencies": "Fin bounds the column indices. The value projections use ordinary natural addition for the cell test.",
+      "hypotheses": "For each bond, j.val + 1 < 6 certifies that the next column is in range. The row given to the predicate already has a valid index.",
+      "nonvacuity": "Width six gives five horizontal bonds per row. On an all-zero row each bonded sum is zero, so the condition is satisfiable.",
+      "quantifiers": "The array subtype applies row legality to every row. In each row the predicate tests every column index with an immediate right neighbour.",
+      "scope_and_credit": "A233153 NAME gives the horizontal exclusion and the fixed Problems/hardin233153 archive specifies its adjacent coordinate pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "First-row to second-row bonds are included when height is at least two. The bottom row supplies a lower endpoint, and there are zero such bonds at height one.",
+      "clause": "antidiagonal-bonds",
+      "conclusion": "The compatibility predicate requires the sum along each specified antidiagonal bond to differ from two, matching the complement exclusion.",
+      "definitions": "The r cell uses column j + 1 and the s cell uses column j. At successive row indices this is the upper-right to lower-left bond.",
+      "dependencies": "The finite row guard in hardinA233153Count supplies the two rows and hardinA233153Compatible supplies the column guard and entry sum.",
+      "hypotheses": "The guards i.val + 1 < n and j.val + 1 < 6 keep both successors inside the array. A change of index origin preserves both guards.",
+      "nonvacuity": "At height four there are three successive row pairs with five eligible bonds each. An all-zero array satisfies all of them.",
+      "quantifiers": "The count tests every two successive rows through the height bound and every in-range column successor through the compatibility predicate.",
+      "scope_and_credit": "A233153 NAME specifies antidiagonal adjacency. The fixed archive gives the same ordered coordinate pattern up to reversing the two endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameter zero gives the first equality at height four involving source indices four, three, two and one.",
+      "clause": "start-index",
+      "conclusion": "The positive proposition is the same equality universally quantified over the entire intended height range.",
+      "definitions": "The Lean parameter n is a shift of the source height h. At h = n + 4, the three preceding heights are n + 3, n + 2 and n + 1.",
+      "dependencies": "The shift uses natural addition on count arguments. The equality subsequently views the four natural cardinalities in ℤ.",
+      "hypotheses": "The first component of the OEIS offset is 1. Requiring all three earlier sequence entries to exist gives the bound h ≥ 4.",
+      "nonvacuity": "Both height four and all larger integral heights occur, since every such height has a natural preimage under addition by four.",
+      "quantifiers": "For each integer height at least four, subtracting four gives a unique natural parameter. Each natural parameter conversely yields such a height.",
+      "scope_and_credit": "This is the range of the first empirical FORMULA line under the offset. The fixed TrureTuring result uses the same height shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial instance uses a(4), a(3), a(2) and a(1), each coerced to the same integer type before arithmetic.",
+      "clause": "integer-arithmetic",
+      "conclusion": "The middle term is subtracted as written, with coefficient negative ninety at lag two. The other two signed contributions are positive.",
+      "definitions": "Each natural count is coerced to ℤ before multiplication, subtraction and addition. The target equality is an integer equality.",
+      "dependencies": "The equation uses the standard coercion from natural numbers to integers and the signed ring arithmetic of ℤ.",
+      "hypotheses": "The four counts are finite and defined at the positive heights given by the shift. The signed expression uses ordinary integer operations.",
+      "nonvacuity": "For the first instance the source gives 842616 on both sides when its displayed counts are substituted into the signed expression.",
+      "quantifiers": "The integer equation is applied at every height selected by the outer natural quantifier and shift.",
+      "scope_and_credit": "The first OEIS FORMULA line supplies the subtraction. The frozen assumption and the fixed Lean theorem make its arithmetic interpretation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first recurrence instance has h = 4. At height three the lag-three term would refer to index zero, outside the source sequence.",
+      "clause": "recurrence",
+      "conclusion": "The target affirms the stated equation, with signed coefficients 25, −90 and 81 at lags one, two and three respectively.",
+      "definitions": "Each application of a denotes the literal width-six count at its argument. The offset substitution matches all four arguments.",
+      "dependencies": "The equality depends on the local definitions of admissible arrays and on integer arithmetic. The formal solution cites the fixed upstream result.",
+      "hypotheses": "Only admissible arrays contribute to each term. The sequence starts at height one, which suffices for all three lags at the first tested height.",
+      "nonvacuity": "The source displays positive initial counts and gives values beyond the first tested index. The proposition applies to a concrete family of arrays.",
+      "quantifiers": "The proposed identity ranges over every source height from four onward through the unrestricted natural shift parameter.",
+      "scope_and_credit": "Hardin’s OEIS entry bears the empirical recurrence. Barker’s generating function is the equivalent formulation with initial data, and TrureTuring provides the formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6dd04e46900a9adf7374d86ba0875a47ce8312e5dc8761990a5d7229de52677f",
+  "repository": "lean4human/L4H-20261210-124637-FBE2-hardin-a233153-six-column-array-recurrence",
+  "reviewer_operation": "site-review-jRO9xehIPvzyjlHvH6_8Ayr-dGpMX6RKgnQe0uZQEs4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers A233153 NAME, OFFSET and the full first empirical FORMULA line. The six reviewed clauses account for the literal count, both in-bounds bonds, onset, integer arithmetic and every signed recurrence term. The second FORMULA line is Barker’s generating function for the same count, whose first three recorded coefficients fix its numerator. The related widths and heights have distinct OEIS entries.",
+  "source_digest": "be522383f50dba40b84703e827e6849aace96ccebf4dfa6d272a3076eb4653d7",
+  "target_id": "proposition"
+}
